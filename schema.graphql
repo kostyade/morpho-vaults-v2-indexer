@@ -1,0 +1,71 @@
+enum TransactionType {
+  VAULT_CREATION
+  DEPOSIT
+  WITHDRAWAL
+  TRANSFER
+}
+
+type Account {
+  id: ID!
+}
+
+type VaultV2 {
+  id: ID!
+  owner: String!
+  asset: String!
+  createdAtBlock: BigInt!
+  createdAtTimestamp: BigInt!
+}
+
+type Transaction {
+  id: ID!
+  hash: String!
+  transactionType: TransactionType!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  from: String
+  to: String
+  gasUsed: BigInt
+}
+
+type DepositEvent {
+  id: ID!
+  vault: String!
+  sender: String!
+  onBehalf: String!
+  assets: BigInt!
+  shares: BigInt!
+  timestamp: BigInt!
+  transaction: Transaction!
+}
+
+type WithdrawalEvent {
+  id: ID!
+  vault: String!
+  sender: String!
+  receiver: String!
+  onBehalf: String!
+  assets: BigInt!
+  shares: BigInt!
+  timestamp: BigInt!
+  transaction: Transaction!
+}
+
+type TransferEvent {
+  id: ID!
+  vault: String!
+  from: String!
+  to: String!
+  shares: BigInt!
+  timestamp: BigInt!
+  transaction: Transaction!
+}
+
+type VaultSnapshot {
+  id: ID!
+  vault: String!
+  totalAssets: BigInt!
+  sharePrice: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}

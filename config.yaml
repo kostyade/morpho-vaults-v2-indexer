@@ -1,0 +1,41 @@
+name: vault-v2-indexer
+description: Vault V2 Factory
+networks:
+  - id: 1
+    start_block: 23390009
+    contracts:
+      - name: VaultV2Factory
+        abi_file_path: abis/factory-abi.json
+        address: 0xA1D94F746dEfa1928926b84fB2596c06926C0405
+        handler: src/EventHandlers.ts
+        events:
+          - event: CreateVaultV2(address indexed owner, address indexed asset, bytes32 salt, address indexed newVaultV2)
+
+      - name: VaultV2
+        abi_file_path: abis/vault-abi.json
+        handler: src/EventHandlers.ts
+        events:
+          - event: Deposit(address indexed sender, address indexed onBehalf, uint256 assets, uint256 shares)
+          - event: Withdraw(address indexed sender, address indexed receiver, address indexed onBehalf, uint256 assets, uint256 shares)
+          - event: Transfer(address indexed from, address indexed to, uint256 shares)
+
+# Configure which transaction and block fields to fetch
+field_selection:
+  transaction_fields:
+    - "hash"
+    - "transactionIndex"
+    - "from"
+    - "to"
+    - "gasUsed"
+
+# Unordered multichain mode allows you to index events from multiple chains
+# in realtime but doesn't guarentee ordering between chains
+# https://docs.envio.dev/docs/HyperIndex/multichain-indexing#unordered-multichain-mode
+unordered_multichain_mode: true
+# Preload optimisation makes your indexer much faster.
+# But be aware that your handlers will run twice,
+# so make sure to use Effect API for external calls.
+preload_handlers: true
+# Address format for Ethereum addresses: 'checksum' or 'lowercase'
+# using lowercase addresses is slightly faster
+address_format: lowercase
